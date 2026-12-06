@@ -37,8 +37,8 @@ APP_NAME = 'Herramientas de Imagen'
 APP_ID = 'image_tools'
 GITHUB_REPO = 'UnifySuite/ImageTools'
 DEFAULT_VERSION = '1.1.8'
-FALLBACK_SETUP_ASSET = 'UnifySuite-ImageTools-Setup.exe'
-FALLBACK_ZIP_ASSET = 'UnifySuite-ImageTools.zip'
+FALLBACK_SETUP_ASSET = 'ImageTools-Setup.exe'
+FALLBACK_ZIP_ASSET = 'ImageTools.zip'
 EXCLUDED_ASSETS = ()
 
 API_URL = f"https://api.github.com/repos/{GITHUB_REPO}/releases/latest"

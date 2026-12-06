@@ -1,4 +1,4 @@
-name: Build and Release UnifySuite-ImageTools
+name: Build and Release ImageTools
 
 on:
   push:
@@ -91,16 +91,16 @@ jobs:
           UNIFYSUITE_CERT_BASE64: ${{ secrets.UNIFYSUITE_CERT_BASE64 || secrets.MEDIAHUB_CERT_BASE64 }}
           UNIFYSUITE_CERT_PASSWORD: ${{ secrets.UNIFYSUITE_CERT_PASSWORD || secrets.MEDIAHUB_CERT_PASSWORD }}
         run: |
-          if (Test-Path "dist\UnifySuite-ImageTools\UnifySuite-ImageTools.exe") {
-            .\scripts\sign_binary.ps1 -FilePath "dist\UnifySuite-ImageTools\UnifySuite-ImageTools.exe"
+          if (Test-Path "dist\ImageTools\ImageTools.exe") {
+            .\scripts\sign_binary.ps1 -FilePath "dist\ImageTools\ImageTools.exe"
           } else {
-            Write-Error "No se encontró el ejecutable a firmar: dist\UnifySuite-ImageTools\UnifySuite-ImageTools.exe"
+            Write-Error "No se encontró el ejecutable a firmar: dist\ImageTools\ImageTools.exe"
             exit 1
           }
 
       - name: Compress Build to ZIP
         run: |
-          Compress-Archive -Path "dist\UnifySuite-ImageTools\*" -DestinationPath "UnifySuite-ImageTools.zip" -Force
+          Compress-Archive -Path "dist\ImageTools\*" -DestinationPath "ImageTools.zip" -Force
 
       - name: Update Inno Setup AppVersion
         shell: pwsh
@@ -122,10 +122,10 @@ jobs:
           UNIFYSUITE_CERT_BASE64: ${{ secrets.UNIFYSUITE_CERT_BASE64 || secrets.MEDIAHUB_CERT_BASE64 }}
           UNIFYSUITE_CERT_PASSWORD: ${{ secrets.UNIFYSUITE_CERT_PASSWORD || secrets.MEDIAHUB_CERT_PASSWORD }}
         run: |
-          if (Test-Path "Output\UnifySuite-ImageTools-Setup.exe") {
-            .\scripts\sign_binary.ps1 -FilePath "Output\UnifySuite-ImageTools-Setup.exe"
+          if (Test-Path "Output\ImageTools-Setup.exe") {
+            .\scripts\sign_binary.ps1 -FilePath "Output\ImageTools-Setup.exe"
           } else {
-            Write-Error "No se encontró el instalador a firmar: Output\UnifySuite-ImageTools-Setup.exe"
+            Write-Error "No se encontró el instalador a firmar: Output\ImageTools-Setup.exe"
             exit 1
           }
 
@@ -133,10 +133,10 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.tag_name.outputs.TAG }}
-          name: "UnifySuite-ImageTools ${{ steps.tag_name.outputs.TAG }}"
+          name: "ImageTools ${{ steps.tag_name.outputs.TAG }}"
           files: |
-            UnifySuite-ImageTools.zip
-            Output/UnifySuite-ImageTools-Setup.exe
+            ImageTools.zip
+            Output/ImageTools-Setup.exe
           draft: false
           prerelease: false
         env:
