@@ -1,9 +1,9 @@
-﻿; Script de Inno Setup para Image Tools (Media Hub)
+﻿; Script de Inno Setup para Image Tools (UnifySuite)
 #define MyAppName "Image Tools"
 #define MyAppVersion "1.0.0"
-#define MyAppPublisher "Media Hub (Alan Dave)"
-#define MyAppURL "https://github.com/Media-Hub-Site/ImageTools"
-#define MyAppExeName "MediaHub-ImageTools.exe"
+#define MyAppPublisher "UnifySuite (Alan Dave)"
+#define MyAppURL "https://github.com/UnifySuite/ImageTools"
+#define MyAppExeName "UnifySuite-ImageTools.exe"
 
 [Setup]
 AppId={{A1B2C3D4-4A10-4E08-9F11-000000000008}
@@ -23,8 +23,8 @@ PrivilegesRequired=admin
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 OutputDir=Output
-OutputBaseFilename=MediaHub-ImageTools-Setup
-SetupIconFile=assets\hub\Media-Hub.ico
+OutputBaseFilename=UnifySuite-ImageTools-Setup
+SetupIconFile=assets\hub\UnifySuite.ico
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
@@ -38,7 +38,7 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 
 [Files]
-Source: "dist\MediaHub-ImageTools\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "dist\UnifySuite-ImageTools\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
 Name: "{autoprograms}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"

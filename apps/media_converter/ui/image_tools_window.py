@@ -1,7 +1,7 @@
 """
 apps/media_converter/ui/image_tools_window.py
 ─────────────────────────────────────────────
-Ventana unificada y moderna para MediaHub Image Tools.
+Ventana unificada y moderna para UnifySuite Image Tools.
 Integra:
   1. Quitar Fondo (rembg con modelos u2net, isnet, silueta y pre-carga segura)
   2. Mejorar Calidad 4x (Real-ESRGAN con IA y botones circulares 1-2-3-4)
@@ -124,7 +124,7 @@ class ImageToolsWindow(QMainWindow):
         self.resize(1180, 760)
         self.setMinimumSize(1040, 680)
 
-        icon_path = get_asset("Media-Hub.ico")
+        icon_path = get_asset("UnifySuite.ico")
         if os.path.exists(icon_path):
             self.setWindowIcon(QIcon(icon_path))
 
@@ -132,7 +132,7 @@ class ImageToolsWindow(QMainWindow):
         self.current_dest_path: str | None = None
         self.current_worker: ImageWorker | None = None
         self._preview_pil_cache: Image.Image | None = None
-        self._staging_dir = tempfile.mkdtemp(prefix="mediahub_imagetools_")
+        self._staging_dir = tempfile.mkdtemp(prefix="unifysuite_imagetools_")
         self.last_saved_dir: str | None = None
 
         self.selected_tta_level: int = 4
@@ -325,7 +325,7 @@ class ImageToolsWindow(QMainWindow):
         wt_layout.setContentsMargins(0, 0, 0, 0)
         wt_layout.setSpacing(8)
         wt_layout.addWidget(QLabel(t("lbl_text")))
-        self.txt_watermark = QLineEdit("Media Hub")
+        self.txt_watermark = QLineEdit("UnifySuite")
         self.txt_watermark.setFixedWidth(145)
         self.txt_watermark.textChanged.connect(self._update_watermark_live_preview)
         wt_layout.addWidget(self.txt_watermark)
@@ -546,7 +546,7 @@ class ImageToolsWindow(QMainWindow):
         wm_type = "texto" if self.combo_wm_type.currentIndex() == 0 else "imagen"
         return {
             "wm_type": wm_type,
-            "text": self.txt_watermark.text().strip() or "Media Hub",
+            "text": self.txt_watermark.text().strip() or "UnifySuite",
             "logo": self.current_logo_path,
             "color": self.wm_text_color,
             "mode": self.combo_wm_mode.currentData() or "xy",
@@ -620,7 +620,7 @@ class ImageToolsWindow(QMainWindow):
         if self.last_saved_dir and os.path.isdir(self.last_saved_dir):
             return self.last_saved_dir
         home = os.environ.get("USERPROFILE") or os.path.expanduser("~")
-        dest = os.path.join(home, "Downloads", "MediaHub_Images")
+        dest = os.path.join(home, "Downloads", "UnifySuite_Images")
         os.makedirs(dest, exist_ok=True)
         return dest
 

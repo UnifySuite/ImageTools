@@ -1,6 +1,6 @@
-﻿# ✨ MediaHub — Image Tools (AI)
+﻿# ✨ UnifySuite — Image Tools (AI)
 
-Herramientas de procesamiento de imágenes con Inteligencia Artificial. Parte del ecosistema **Media Hub**.
+Herramientas de procesamiento de imágenes con Inteligencia Artificial. Parte del ecosistema **UnifySuite**.
 
 ## Herramientas incluidas
 - **Background Eraser**: Eliminación de fondos con IA (rembg + u2net)
@@ -17,4 +17,4 @@ pip install -r requirements.txt
 python main.py
 \\\
 
-> Parte del ecosistema [Media Hub](https://github.com/Media-Hub-Site)
+> Parte del ecosistema [UnifySuite](https://github.com/UnifySuite)

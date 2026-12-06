@@ -1,10 +1,10 @@
 """
 apps/media_converter/i18n.py
 ────────────────────────────
-Gestor de internacionalización ligero para MediaHub-ImageTools.
+Gestor de internacionalización ligero para UnifySuite-ImageTools.
 Detecta el idioma configurado vía:
 1. Argumento CLI: --lang=es / --lang=en
-2. Variable de entorno: MEDIAHUB_APP_LANG / MEDIAHUB_LANG / LANG
+2. Variable de entorno: UNIFYSUITE_APP_LANG / UNIFYSUITE_LANG / LANG
 3. Archivo config_lang.json en el directorio de la aplicación
 4. Idioma del sistema operativo por defecto
 """
@@ -18,7 +18,7 @@ _CURRENT_LANG = None
 
 STRINGS = {
     "es": {
-        "app_title": "Herramientas de Imagen — Media Hub",
+        "app_title": "Herramientas de Imagen — UnifySuite",
         "header_title": "HERRAMIENTAS DE IMAGEN",
         "header_sub": "Herramientas de Imagen IA",
         "tab_bg": "Quitar Fondo IA",
@@ -82,7 +82,7 @@ STRINGS = {
         "dialog_select_logo_title": "Seleccionar Logo o Marca de Agua",
     },
     "en": {
-        "app_title": "Image Tools — Media Hub",
+        "app_title": "Image Tools — UnifySuite",
         "header_title": "IMAGE TOOLS",
         "header_sub": "AI Image Tools",
         "tab_bg": "Remove Background AI",
@@ -162,7 +162,7 @@ def get_current_language() -> str:
                 return _CURRENT_LANG
 
     # 2. Variable de entorno
-    for env_var in ("MEDIAHUB_APP_LANG", "MEDIAHUB_LANG", "LANG"):
+    for env_var in ("UNIFYSUITE_APP_LANG", "UNIFYSUITE_LANG", "LANG"):
         val = os.environ.get(env_var, "").lower()
         if val.startswith("es"):
             _CURRENT_LANG = "es"
